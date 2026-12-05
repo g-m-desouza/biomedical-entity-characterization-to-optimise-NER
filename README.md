@@ -1,12 +1,12 @@
-# Biomedical Entity Characterization to Optimise NER
+# Multidimensional Biomedical Entity Characterization and Its Association with Named Entity Recognition Performance
 
-Code, data processing, and experiments for multidimensional biomedical entity characterization and evaluation of entity-specific named entity recognition (NER) performance in Oncology Drug Approval Notices (ODAN).
+Supporting code, data archives, annotation rules, and experimental-design documentation for the study of associations between multidimensional biomedical entity characteristics and entity-specific named entity recognition (NER) performance in oncology drug approval news (ODAN).
 
 ## Overview
 
 This repository contains the code and supporting materials used for a study investigating whether measurable linguistic characteristics of biomedical entities are associated with differences in downstream NER performance.
 
-The study focuses on two entity types extracted from Oncology Drug Approval Notices:
+The study focuses on two entity types extracted from oncology drug approval news:
 
 - **Company Name**
 - **Line of Therapy (LoT)**
@@ -26,7 +26,7 @@ The study aimed to:
 
 ## Dataset
 
-The corpus consists of Oncology Drug Approval Notices collected from publicly available sources including:
+The corpus consists of oncology drug approval news collected from publicly available sources including:
 
 - FDA
 - EMA
@@ -76,33 +76,28 @@ Model evaluation used entity-level precision, recall, and F1-score.
 
 ## Experimental Configurations
 
-The experiments examined combinations of:
+The study evaluated **12 configuration strategies (ConS)** covering DistilBERT and BioDistilBERT, initial versus protocol-standardized annotations, baseline versus expanded training data, and the use or absence of hyperparameter optimization.
 
-- model architecture
-- initial versus protocol-standardized annotation
-- additional training data
-- hyperparameter optimization
-
-This produced 12 experimental configurations.
-
-Each configuration was evaluated across multiple stochastic training runs.
-
-Hyperparameter optimization was conducted using Optuna with a Tree-structured Parzen Estimator (TPE).
+- [All 12 configurations, corresponding to manuscript Table 4](docs/experimental_configurations.md)
+- Five stochastic training runs were evaluated for each configuration.
+- HPO used Optuna with a Tree-structured Parzen Estimator (TPE).
+- The additional records were included only in expanded training partitions, not in the validation or test partitions.
 
 ## Statistical Analysis
 
-Entity-level performance differences were evaluated using paired analyses across experimental configurations and runs.
+Entity-specific precision, recall, and F1-scores were calculated using exact BIO entity-span matching. The manuscript reports an **exact two-sided ConS-level paired permutation test** for the Company Name versus LoT performance difference, using 12 ConS-level paired mean differences and all 4,096 sign assignments. Sensitivity analysis of linguistic-characterization measures included effect sizes and bias-corrected and accelerated (BCa) bootstrap confidence intervals.
 
-The statistical analyses include:
+The held-out test set was not used during hyperparameter optimization. The original random split seeds, model-training seeds, and exact runtime hardware specifications were not fully retained; the configuration documentation does not guarantee exact reproduction of the original model runs.
 
-- paired descriptive comparisons
-- Wilcoxon signed-rank tests
-- linear mixed-effects modelling
-- cluster-robust ordinary least squares
-- within-configuration permutation testing
-- bootstrap confidence intervals
+## Public Research Materials
 
-The held-out test set was not used during hyperparameter optimization or model selection.
+- **[Supplementary Method 1: annotation protocol (PDF)](docs/annotation_protocol/Supplementary_Method_1.pdf)** — Company Name and Line of Therapy annotation rules
+- **[Annotation protocol (readable Markdown)](docs/annotation_protocol/README.md)** — same annotation rules for easy inspection and reuse
+- **[Experimental configurations (ConS 1–12)](docs/experimental_configurations.md)** — model, annotation condition, training-data quantity, and HPO setting
+- **[Data archive](data.zip)** — repository data archive
+- **[Scripts archive](scripts.zip)** — repository scripts archive
+
+The annotation protocol applies to the protocol-standardized and expanded protocol-standardized corpora. It was not used to annotate the original initial-annotation corpus.
 
 ## Main Finding
 
